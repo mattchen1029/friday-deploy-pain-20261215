@@ -13,6 +13,8 @@ MAX_CHARS = 140
 
 
 def validate(line):
+    """Enforce the competition gate: one non-blank line, 1-140 chars."""
+    assert 1 <= len(line) <= MAX_CHARS, "entry line outside 1-%d char gate" % MAX_CHARS
     if not (1 <= len(line) <= MAX_CHARS):
         raise ValueError("line must be 1-%d chars, got %d" % (MAX_CHARS, len(line)))
     if "\n" in line or "\r" in line:
@@ -22,6 +24,7 @@ def validate(line):
 
 
 def write_entry(line):
+    """Write the validated line, preferring /output, else local output/."""
     validate(line)
     for out_dir in ("/output", os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")):
         try:
